@@ -2,27 +2,32 @@ class Solution {
 public:
     int findMaxLength(vector<int>& nums) {
 
+
+
         unordered_map<int,int>mp;
-        int sum = 0;
-        int maxLen = 0;
+
+        int maxLen = 0, currSum = 0;
 
 
 
-        for(int i = 0 ; i < nums.size(); i++) {
-            
-            sum = nums[i]?sum+1:sum-1;
+        for(int i = 0; i < nums.size(); i++) {
+
+            nums[i]?currSum++:currSum--;
 
 
-            if(mp.find(sum)!=mp.end()){
-                maxLen = max(maxLen,i-mp[sum]);
-            } else{
-                mp[sum]=i;
-            }
+            if(mp.find(currSum)!=mp.end()){
+                maxLen=max(maxLen,i-mp[currSum]);
 
-            if(sum == 0) 
+            }else
+            mp[currSum]=i;
+
+
+            if(currSum == 0) 
             maxLen = i+1;
-            
+
         }
+
+
 
         return maxLen;
         
