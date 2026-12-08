@@ -1,28 +1,43 @@
 class Solution {
 public:
-    int atMost(vector<int>& nums, int k) {
-        if (k < 0) return 0;
+    int numberOfSubarrays(vector<int>& nums, int goal) {
 
-        int left = 0;
-        int sum = 0;
-        int count = 0;
 
-        for (int right = 0; right < nums.size(); right++) {
 
-            sum += nums[right] % 2;
 
-            while (sum > k) {
-                sum -= nums[left] % 2;
-                left++;
-            }
+        for(int i = 0 ; i < nums.size(); i++) {
 
-            count += right - left + 1;
+            nums[i]=nums[i]%2;
+
         }
 
-        return count;
-    }
+        
+        int count = 0; 
+        int sum = 0;
 
-    int numberOfSubarrays(vector<int>& nums, int k) {
-        return atMost(nums, k) - atMost(nums, k - 1);
+        
+
+        unordered_map<int,int>mp;
+
+        mp[0]++;
+
+        for(int i = 0 ; i <nums.size(); i++) {
+
+            sum+=nums[i];
+
+            if(mp[sum-goal])
+            count+=mp[sum-goal];
+
+
+            mp[sum]++;
+
+
+        }
+        return count;
+        
+
+
+        
+        
     }
 };
