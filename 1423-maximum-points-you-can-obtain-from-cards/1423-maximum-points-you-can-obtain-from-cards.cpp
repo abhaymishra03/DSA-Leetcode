@@ -3,23 +3,24 @@ public:
     int maxScore(vector<int>& nums, int k) {
 
 
-        int lSum = 0;
+        int lSum = 0; 
+        int rSum = 0;
+        for(int i = 0 ; i < k; i++)
+        lSum+=nums[i];
 
 
-        for(int i = 0 ; i < k ; i++) {
-            lSum+=nums[i];
-        }
+        int maxSum = lSum;
 
-        int rSum = 0, maxSum = lSum ,rIdx = nums.size()-1;
+        int rIdx = nums.size()-1;
 
 
-        for(int i = k-1 ; i>= 0; i--) {
+        for(int i = k - 1; i >=0;i--) {
 
             lSum-=nums[i];
-            rSum+=nums[rIdx--];
+            rSum+=nums[rIdx];
+            rIdx--;
 
             maxSum=max(maxSum,lSum+rSum);
-
         }
 
         return maxSum;
