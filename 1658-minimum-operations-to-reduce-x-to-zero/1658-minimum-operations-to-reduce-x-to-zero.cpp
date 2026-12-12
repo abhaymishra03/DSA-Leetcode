@@ -2,41 +2,37 @@ class Solution {
 public:
     int minOperations(vector<int>& nums, int x) {
 
-        int sum = 0 ;
+        int totalSum = 0;
 
-        for(int val : nums) {
-            sum+=val;
-        }
-        if(sum<x)return-1;
+        for(int val : nums)
+            totalSum += val;
 
-        int k = sum - x;
+        int target = totalSum - x;
 
-        int left = 0;
-        int longest = INT_MIN;
-        int currSum = 0;
+        if(target < 0)
+            return -1;
 
-        for(int right = 0 ; right < nums.size();right++) {
+        int l = 0;
+        int sum = 0;
+        int maxLen = -1;
 
-            currSum+=nums[right];
+        for(int r = 0; r < nums.size(); r++) {
 
-            while(currSum>k) {
-                currSum-=nums[left];
-                left++;
+            sum += nums[r];
+
+            while(l <= r && sum > target) {
+                sum -= nums[l];
+                l++;
             }
 
-            if(currSum==k)
-
-            longest = max(longest,right-left+1);
-
-
+            if(sum == target) {
+                maxLen = max(maxLen, r-l+1);
+            }
         }
 
-        return longest==INT_MIN?-1:nums.size()-longest;
+        if(maxLen == -1)
+            return -1;
 
-
-
-
-
-        
+        return nums.size() - maxLen;
     }
 };
