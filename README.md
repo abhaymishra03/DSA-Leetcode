@@ -1032,3 +1032,15 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0862-shortest-subarray-with-sum-at-least-k](https://github.com/abhaymishra03/DSA-Leetcode/tree/master/0862-shortest-subarray-with-sum-at-least-k) |
 <!---LeetCode Topics End-->
+
+<!-- COMMITDSA_START -->
+# DSA Progress
+
+Automatically updated by [CommitDSA](https://github.com/aprshubh/CommitDSA).
+
+## Statistics
+
+| Platform | Total Solved | Easy | Medium | Hard | Rank / Score |
+| --- | --- | --- | --- | --- | --- |
+| [LeetCode](https://leetcode.com/u/abhaymishra72501/) | 354 | 186 | 153 | 15 | #413,503 |
+<!-- COMMITDSA_END -->
