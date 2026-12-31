@@ -1053,5 +1053,5 @@ Automatically updated by [CommitDSA](https://github.com/aprshubh/CommitDSA).
 
 | Platform | Total Solved | Easy | Medium | Hard | Rank / Score |
 | --- | --- | --- | --- | --- | --- |
-| [LeetCode](https://leetcode.com/u/abhaymishra72501/) | 357 | 189 | 153 | 15 | #410,811 |
+| [LeetCode](https://leetcode.com/u/abhaymishra72501/) | 357 | 189 | 153 | 15 | #409,407 |
 <!-- COMMITDSA_END -->
